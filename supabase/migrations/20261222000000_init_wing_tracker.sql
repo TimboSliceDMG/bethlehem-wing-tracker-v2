@@ -63,3 +63,8 @@ create policy "Public read partner spots"
   for select
   to anon, authenticated
   using (true);
+
+-- Explicit Data API grants (required alongside RLS policies)
+grant usage on schema public to anon, authenticated;
+grant select, insert on table public.community_reviews to anon, authenticated;
+grant select on table public.partner_spots to anon, authenticated;
