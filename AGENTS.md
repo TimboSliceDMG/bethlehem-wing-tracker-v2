@@ -12,8 +12,10 @@
 - `netlify/functions/places.mjs` - Hardened Google Places API (New) Text Search Pro SKU proxy with Netlify Durable CDN caching
 - `netlify/functions/enrich.mjs` - Hardened Gemini Search Grounding menu and wing night enricher
 - `scripts/db-seed.mjs` & `scripts/db-reset.mjs` - Repeatable local SQLite (`./data/local.db`) setup using Node 24 built-in `node:sqlite`
+- `public/assets/spots/b-1.jpg` .. `b-17.jpg` - 17 bespoke, optimized 960x540 custom wing-spot editorial photos mapped by spot ID in `src/utils/spotImages.ts`
 - `.github/workflows/deploy.yml` - Automated GitHub Pages build and deploy pipeline
 
 ## Agent Update Log
 - **2026-12-21:** Scaffolded Bethlehem Wing Tracker V2 on React 19, TypeScript, Vite, Tailwind v4, Leaflet, GSAP, Web Audio, hardened Netlify Functions, and local SQLite seed/reset scripts.
 - **2026-12-22:** Launched GitHub Pages deployment (`https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/`), added Rankings Board, Wing Passport, Wing Spinner, Owner Dev Panel, and Supabase Postgres sync. Added explicit `anon`/`authenticated` Data API grants in the Supabase migration, verified live HTTP 200 responses on both Supabase tables, and trimmed `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` in `src/lib/supabase.ts` to guard against trailing whitespace in CI env vars.
+- **2026-12-22:** Replaced all Wikimedia Commons stock URLs in `src/utils/spotImages.ts` with 17 bespoke custom-generated 960x540 JPEG spot images (`public/assets/spots/b-1.jpg` through `b-17.jpg`, 1.7 MB total).

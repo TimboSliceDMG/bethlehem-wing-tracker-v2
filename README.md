@@ -16,6 +16,7 @@ Modern modular PWA for discovering chicken wing spots, comparing price-per-wing 
 - **3-Pillar Community Scoring & Live Cloud Sync:** Weighted Wing Score blending Crispiness (40%), Sauce & Heat (35%), and Value (25%), with instant `localStorage` persistence and shared Supabase Postgres review sync.
 - **Rankings Board, Wing Passport & Wing Picker:** Top-3 podium leaderboard across 5 ranking categories, Saved/Visited Wing Passport tracking, and an animated "Tonight's Wing Picker" roulette modal.
 - **Owner Dev Panel:** Hidden 5-tap logo gesture (`Ctrl+Shift+D`) for local spot curation, Verified Partner badges, Featured Deal banner controls, and JSON export.
+- **Custom Spot Photography:** All 17 curated Bethlehem spots feature bespoke, optimized 960x540 food photography in `public/assets/spots/` (zero external image CDN dependencies).
 - **Hardened Serverless Proxy & Quota Protection:** Minimal Google Places Text Search Pro SKU `FieldMask`, strict exact-origin validation, header-based Gemini API key auth, and Netlify Durable CDN caching (`Netlify-CDN-Cache-Control: public, durable, s-maxage=3600, stale-while-revalidate=86400`).
 
 ## Local Setup
