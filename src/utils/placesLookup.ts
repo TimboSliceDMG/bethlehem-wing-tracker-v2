@@ -45,9 +45,9 @@ async function fetchWithTimeout(
 
 function shouldTryNetlifyProxy(): boolean {
   if (typeof window === 'undefined') return false;
-  const { protocol, port } = window.location;
-  // On production HTTPS or `netlify dev` (port 8888), use the Netlify Functions proxy
-  if (protocol === 'https:') return true;
+  const { hostname, port } = window.location;
+  // Only call Netlify Functions when hosted on Netlify or running `netlify dev` (port 8888)
+  if (hostname.endsWith('.netlify.app')) return true;
   return port === '8888';
 }
 
