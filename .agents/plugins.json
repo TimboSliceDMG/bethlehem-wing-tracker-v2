@@ -1,0 +1,8 @@
+{
+  "marketplaces": [
+    {
+      "path": "~/.gemini/agy-plugins",
+      "include_only": ["sqlite-local"]
+    }
+  ]
+}
