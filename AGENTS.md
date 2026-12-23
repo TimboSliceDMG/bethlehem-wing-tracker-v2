@@ -15,6 +15,9 @@
 - `public/assets/spots/b-1.jpg` .. `b-17.jpg` - 17 bespoke, optimized 960x540 custom wing-spot editorial photos mapped by spot ID in `src/utils/spotImages.ts`
 - `.github/workflows/deploy.yml` - Automated GitHub Pages build and deploy pipeline
 
+## Verification & Grounding (Strict)
+- **Anti-Hallucination & Grounding Check:** Always verify file paths, symbol names, exports, package versions, DB schemas, env vars, and external API signatures from actual files or tools before referencing them. Never claim a typecheck, test, build, or visual check passed without running it in the current turn, and explicitly flag unknowns instead of guessing or fabricating placeholders.
+
 ## Agent Update Log
 - **2026-12-21:** Scaffolded Bethlehem Wing Tracker V2 on React 19, TypeScript, Vite, Tailwind v4, Leaflet, GSAP, Web Audio, hardened Netlify Functions, and local SQLite seed/reset scripts.
 - **2026-12-22:** Launched GitHub Pages deployment (`https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/`), added Rankings Board, Wing Passport, Wing Spinner, Owner Dev Panel, and Supabase Postgres sync. Added explicit `anon`/`authenticated` Data API grants in the Supabase migration, verified live HTTP 200 responses on both Supabase tables, and trimmed `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` in `src/lib/supabase.ts` to guard against trailing whitespace in CI env vars.
