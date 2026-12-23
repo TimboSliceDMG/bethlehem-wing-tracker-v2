@@ -4,7 +4,7 @@ import { SEED_SPOTS } from '../data/seedSpots';
 import { fetchSharedReviews, isSupabaseConfigured, publishSharedReview } from '../lib/supabase';
 import type { CommunityReview, FilterState, WingSpot } from '../types/wing';
 import { discoverSpotsForLocation, lookupZipLocation } from '../utils/placesLookup';
-import { getAggregateRatings, getPricePerWing, getTodayDay } from '../utils/scoring';
+import { getAggregateRatings, getPricePerWing, getTodayDay, isValidUsZip } from '../utils/scoring';
 
 function loadJson<T>(key: string, fallback: T): T {
   try {
@@ -231,7 +231,7 @@ export function useWingTracker() {
   const searchZip = useCallback(
     async (rawZip: string) => {
       const zip = rawZip.trim();
-      if (!/^\d{5}$/.test(zip)) {
+      if (!isValidUsZip(zip)) {
         setZipStatus('Enter a valid 5-digit US ZIP code.');
         return;
       }

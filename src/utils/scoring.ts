@@ -1,6 +1,10 @@
 import { APP_CONFIG } from '../data/config';
 import type { RatingBreakdown, WingNightDay, WingSpot } from '../types/wing';
 
+export function isValidUsZip(zip: string): boolean {
+  return /^\d{5}$/.test(zip.trim());
+}
+
 export function getTodayDay(): WingNightDay {
   return APP_CONFIG.days[new Date().getDay()];
 }

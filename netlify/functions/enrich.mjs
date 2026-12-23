@@ -21,7 +21,7 @@ function getEnv(name) {
   return (typeof Netlify !== 'undefined' && Netlify.env?.get(name)) || process.env[name] || '';
 }
 
-function isAllowedOrigin(req) {
+export function isAllowedOrigin(req) {
   const origin = (req.headers.get('origin') || '').trim();
   const referer = (req.headers.get('referer') || '').trim();
   const raw = origin || referer;
@@ -42,14 +42,14 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
-function cleanStr(val, maxLen) {
+export function cleanStr(val, maxLen) {
   return String(val || '')
     .replace(/[\r\n\t]+/g, ' ')
     .trim()
     .slice(0, maxLen);
 }
 
-function extractJson(text) {
+export function extractJson(text) {
   if (!text) return null;
   const cleaned = String(text).replace(/```json|```/gi, '').trim();
   const match = cleaned.match(/\{[\s\S]*\}/);
@@ -61,7 +61,7 @@ function extractJson(text) {
   }
 }
 
-function normalizeDays(arr) {
+export function normalizeDays(arr) {
   if (!Array.isArray(arr)) return [];
   const map = {
     sun: 'Sun', sunday: 'Sun',

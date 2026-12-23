@@ -14,7 +14,7 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:4173',
 ]);
 
-function isAllowedOrigin(req) {
+export function isAllowedOrigin(req) {
   const origin = (req.headers.get('origin') || '').trim();
   const referer = (req.headers.get('referer') || '').trim();
   const raw = origin || referer;
@@ -27,7 +27,7 @@ function isAllowedOrigin(req) {
   }
 }
 
-function cleanText(value, maxLen) {
+export function cleanText(value, maxLen) {
   return String(value || '')
     .replace(/[^a-zA-Z0-9\s.'-]/g, '')
     .trim()
