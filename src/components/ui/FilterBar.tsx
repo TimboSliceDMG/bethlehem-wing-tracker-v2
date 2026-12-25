@@ -56,6 +56,7 @@ export function FilterBar({
             <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-stone-500" />
             <input
               type="text"
+              aria-label="Search wing spots"
               value={filters.query}
               onChange={(e) => onChange({ ...filters, query: e.target.value })}
               placeholder="Search spots, sauces (Keystone Gold, Mango Habanero), or neighborhoods..."
