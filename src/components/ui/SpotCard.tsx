@@ -60,14 +60,6 @@ export function SpotCard({
   return (
     <article
       onClick={() => onSelect(spot.id)}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(spot.id);
-        }
-      }}
       className={`wing-card group flex cursor-pointer flex-col overflow-hidden rounded-2xl border transition-all duration-200 ${
         isSelected
           ? 'border-orange-500/80 bg-[#1a1310] shadow-lg shadow-orange-950/40'
@@ -211,10 +203,17 @@ export function SpotCard({
             </span>
           </div>
 
-          <span className="inline-flex items-center gap-1 font-bold text-orange-400 group-hover:text-amber-300">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(spot.id);
+            }}
+            className="inline-flex items-center gap-1 font-bold text-orange-400 group-hover:text-amber-300"
+          >
             <Sparkles className="h-3.5 w-3.5" />
-            Rate & Details
-          </span>
+            Rate &amp; Details
+          </button>
         </div>
       </div>
     </article>

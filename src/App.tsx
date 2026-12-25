@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { APP_CONFIG } from './data/config';
 import { useSoundEffects } from './hooks/useSoundEffects';
 import { useWingTracker } from './hooks/useWingTracker';
-import type { ViewMode } from './types/wing';
+import { useUiStore } from './stores/useUiStore';
 import { getTodayDay } from './utils/scoring';
 import { DevPanelModal } from './components/ui/DevPanelModal';
 import { FeaturedDealBanner } from './components/ui/FeaturedDealBanner';
@@ -40,10 +40,14 @@ export function App() {
   } = useWingTracker();
 
   const { muted, toggleMute, playTick, playSpinTick, playSuccess } = useSoundEffects();
-  const [viewMode, setViewMode] = useState<ViewMode>('list');
-  const [modalSpotId, setModalSpotId] = useState<string | null>(null);
-  const [spinnerOpen, setSpinnerOpen] = useState(false);
-  const [devPanelOpen, setDevPanelOpen] = useState(false);
+  const viewMode = useUiStore((s) => s.viewMode);
+  const modalSpotId = useUiStore((s) => s.modalSpotId);
+  const spinnerOpen = useUiStore((s) => s.spinnerOpen);
+  const devPanelOpen = useUiStore((s) => s.devPanelOpen);
+  const setViewMode = useUiStore((s) => s.setViewMode);
+  const setModalSpotId = useUiStore((s) => s.setModalSpotId);
+  const setSpinnerOpen = useUiStore((s) => s.setSpinnerOpen);
+  const setDevPanelOpen = useUiStore((s) => s.setDevPanelOpen);
   const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -65,7 +69,7 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'd') {
         e.preventDefault();
-        setDevPanelOpen((prev) => !prev);
+        useUiStore.getState().toggleDevPanel();
       }
     };
     window.addEventListener('keydown', onKeyDown);

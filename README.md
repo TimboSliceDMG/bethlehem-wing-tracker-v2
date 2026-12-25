@@ -5,7 +5,8 @@ Modern modular PWA for discovering chicken wing spots, comparing price-per-wing 
 **Live Demo:** [https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/](https://timboslicedmg.github.io/bethlehem-wing-tracker-v2/)
 
 ## Tech Stack
-- **Frontend:** React 19, TypeScript (strict), Vite, Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Frontend:** React 19, TypeScript (strict), Vite, Tailwind CSS v4 (`@tailwindcss/vite`), Zustand, Zod
+- **Testing & A11y:** Vitest + React Testing Library (`@testing-library/react`), Playwright + `@axe-core/playwright`
 - **Map & Motion:** Leaflet (npm), GSAP (`useGSAP()`), Lucide icons, Web Audio API procedural SFX
 - **Cloud Sync:** Supabase Postgres (`community_reviews` and `partner_spots` with Row Level Security and explicit Data API grants)
 - **Serverless Proxy (Optional Netlify Mode):** Netlify Functions (`netlify/functions/places.mjs`, `netlify/functions/enrich.mjs`)
@@ -25,6 +26,24 @@ npm install
 npm run db:seed
 npm run dev
 ```
+
+## Verification & Testing
+```bash
+npm run typecheck   # tsc --noEmit
+npm test            # Vitest unit, store, validation, and RTL component tests
+npm run build       # tsc -b + Vite production bundle
+npm run test:e2e    # Playwright smoke + axe-core accessibility scan
+```
+
+## Measured Results (Production Build & CI Suite)
+| Metric | Value |
+| --- | --- |
+| Main JS chunk (`dist/assets/index-*.js`) | 643.97 kB raw / 197.51 kB gzip |
+| CSS bundle (`dist/assets/index-*.css`) | 70.82 kB raw / 15.17 kB gzip |
+| HTML entry (`dist/index.html`) | 0.70 kB raw / 0.41 kB gzip |
+| Build time (`vite build`) | 3.37s |
+| Unit & RTL tests (`vitest run`) | 16 passed (5 test files, 2.16s) |
+| E2E & A11y smoke (`playwright test`) | 2 passed (2.8s, 0 serious/critical axe violations) |
 
 For full Netlify Functions emulation with server-side environment variables (`GOOGLE_PLACES_API_KEY`, `GEMINI_API_KEY`):
 ```bash

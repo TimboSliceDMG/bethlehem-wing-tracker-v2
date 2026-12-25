@@ -27,6 +27,7 @@ import type {
 import { compressWingPhoto } from '../../utils/imageCompress';
 import { getAggregateRatings, getPricePerWing } from '../../utils/scoring';
 import { getSpotImageUrl } from '../../utils/spotImages';
+import { reviewSubmissionSchema } from '../../lib/validation';
 
 interface SpotDetailModalProps {
   spot: WingSpot;
@@ -130,19 +131,25 @@ export function SpotDetailModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onAddReview({
+    const parsed = reviewSubmissionSchema.safeParse({
       spotId: spot.id,
-      author: author.trim() || 'Local Wing Scout',
+      author,
       crispiness,
       sauceHeat,
       value,
       heatLevel,
       checklist,
       photoDataUrl,
-      favoriteSauce: favoriteSauce.trim() || 'Classic Buffalo',
+      favoriteSauce,
       style,
-      note: note.trim() || 'Solid wings!',
+      note,
     });
+    if (!parsed.success) {
+      setPhotoError(parsed.error.issues[0]?.message ?? 'Please check your review fields.');
+      return;
+    }
+    setPhotoError('');
+    onAddReview(parsed.data);
     onSuccessSound();
     setNote('');
     setPhotoDataUrl(undefined);

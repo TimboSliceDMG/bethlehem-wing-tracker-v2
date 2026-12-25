@@ -10,3 +10,5 @@ data/*.db
 data/*.db-*
 *.blend1
 *.blend2
+playwright-report/
+test-results/
