@@ -8,6 +8,55 @@ interface RawOsmElement {
   tags?: Record<string, string>;
 }
 
+interface ZippopotamResponse {
+  places?: Array<{
+    latitude?: string;
+    longitude?: string;
+    'place name'?: string;
+    'state abbreviation'?: string;
+  }>;
+}
+
+interface GooglePlacesProxyResponse {
+  ok?: boolean;
+  spots?: unknown;
+}
+
+interface PhotonProperties {
+  name?: string;
+  osm_id?: string | number;
+  osm_value?: string;
+  housenumber?: string;
+  street?: string;
+  city?: string;
+  state?: string;
+  postcode?: string;
+  district?: string;
+  locality?: string;
+}
+
+interface PhotonResponse {
+  features?: Array<{
+    properties?: PhotonProperties;
+    geometry?: { coordinates?: unknown[] };
+  }>;
+}
+
+interface OverpassResponse {
+  elements?: RawOsmElement[];
+}
+
+interface NominatimItem {
+  osm_id?: string | number;
+  place_id?: string | number;
+  lat?: string;
+  lon?: string;
+  name?: string;
+  display_name?: string;
+  type?: string;
+  address?: Record<string, string | undefined>;
+}
+
 export interface DiscoveryResult {
   spots: WingSpot[];
   sourceLabel:
@@ -59,9 +108,9 @@ export async function lookupZipLocation(zip: string): Promise<LocationInfo | nul
       5000
     );
     if (!res.ok) return null;
-    const data = await res.json();
+    const data = (await res.json()) as ZippopotamResponse;
     const place = data?.places?.[0];
-    if (!place) return null;
+    if (!place || !place.latitude || !place.longitude) return null;
     const lat = Number.parseFloat(place.latitude);
     const lon = Number.parseFloat(place.longitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
@@ -89,7 +138,7 @@ async function fetchGooglePlacesProxy(loc: LocationInfo): Promise<WingSpot[]> {
     });
     const res = await fetchWithTimeout(`/.netlify/functions/places?${qs}`, {}, 5500);
     if (!res.ok) return [];
-    const json = await res.json();
+    const json = (await res.json()) as GooglePlacesProxyResponse;
     return json.ok && Array.isArray(json.spots) ? (json.spots as WingSpot[]) : [];
   } catch {
     return [];
@@ -109,7 +158,7 @@ async function fetchPhotonElements(loc: LocationInfo): Promise<RawOsmElement[]> 
       try {
         const res = await fetchWithTimeout(u, {}, 4000);
         if (!res.ok) return;
-        const json = await res.json();
+        const json = (await res.json()) as PhotonResponse;
         const features = Array.isArray(json.features) ? json.features : [];
         for (const f of features) {
           const p = f?.properties || {};
@@ -155,11 +204,11 @@ async function fetchSingleOverpassMirror(
     4200
   );
   if (!res.ok) throw new Error('Overpass HTTP error');
-  const json = await res.json();
+  const json = (await res.json()) as OverpassResponse;
   if (!Array.isArray(json.elements) || json.elements.length === 0) {
     throw new Error('Overpass empty');
   }
-  return json.elements as RawOsmElement[];
+  return json.elements;
 }
 
 async function fetchNominatimElements(loc: LocationInfo): Promise<RawOsmElement[]> {
@@ -168,8 +217,9 @@ async function fetchNominatimElements(loc: LocationInfo): Promise<RawOsmElement[
     const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${q}&countrycodes=us&addressdetails=1&limit=25`;
     const res = await fetchWithTimeout(url, {}, 5000);
     if (!res.ok) return [];
-    const items = await res.json();
-    if (!Array.isArray(items)) return [];
+    const rawItems = await res.json();
+    if (!Array.isArray(rawItems)) return [];
+    const items = rawItems as NominatimItem[];
 
     return items
       .map((it): RawOsmElement | null => {
@@ -177,7 +227,7 @@ async function fetchNominatimElements(loc: LocationInfo): Promise<RawOsmElement[
         const name = String(it?.name || String(it?.display_name || '').split(',')[0] || '').trim();
         if (!name) return null;
         return {
-          id: it.osm_id || it.place_id,
+          id: it.osm_id ?? it.place_id ?? name,
           lat: it.lat ? Number.parseFloat(it.lat) : null,
           lon: it.lon ? Number.parseFloat(it.lon) : null,
           tags: {
